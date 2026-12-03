@@ -21,7 +21,8 @@ end
 abort "No upstream specs found in #{upstream}" if paths.empty?
 
 counts = Hash.new(0)
-sections = paths.group_by { |path| File.dirname(path) }.sort.map do |directory, specs|
+directories = paths.group_by { |path| File.dirname(path) }
+sections = directories.sort_by { |directory, _| directory.split("/") }.map do |directory, specs|
   entries = specs.sort.map do |path|
     local_path = File.join(local, path)
     status = if !File.file?(local_path)
